@@ -1,16 +1,19 @@
 import pymysql
+from pymysql import MySQLError
 
 
 def db_connect():
-    return pymysql.connect(
-        host='localhost',
-        user='root',
-        password='root',
-        database='day4_v1',
-        cursorclass=pymysql.cursors.DictCursor,
-        autocommit=True
-    )
-
+    try:
+        return pymysql.connect(
+            host='localhost',
+            user='root',
+            password='root',
+            database='day4_v1',
+            cursorclass=pymysql.cursors.DictCursor,
+            autocommit=True
+        )
+    except MySQLError as e:
+        print('ошибка подключения к бд',e)
 
 def check_login(username, password):
     db = db_connect()
