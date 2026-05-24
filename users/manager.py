@@ -33,7 +33,7 @@ class manager_window(QMainWindow, Ui_ManagerWindow):
         self.tableWidgetOrders.setHorizontalHeaderLabels([
             'ID', 'Дата', 'Клиент', 'Товар', 'Кол-во', 'Куда', 'Адрес/место', 'Сумма', 'Статус'
         ])
-        self.tableWidgetOrders.cellClicked.connect(lambda row, _: self.select_order(row))
+        self.tableWidgetOrders.cellClicked.connect(self.select_order)
 
         self.pushButtonRefreshProducts.clicked.connect(self.load_products)
         self.pushButtonSearch.clicked.connect(self.search_products)
